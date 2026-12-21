@@ -12,7 +12,7 @@ description: "I need to remove this field"
 I was doing dishes and [Area Codes by Ludacris](https://www.youtube.com/watch?v=DwGKDF9Y1r4) was being the earworm du jour.
 
 The pros/professionals/prostitutes double entendre is way overworked in
-hip-hop, so I thoughts came to the opposite, _amateur_. Roots in french and
+hip-hop, so the mind drifted to its opposite, _amateur_. Roots in french and
 latin from lover, devotee, while in greek the word ερασιτέχνης literally means
 'lover of the art'.
 
@@ -52,7 +52,7 @@ anytime soon.
 
 ### Where is this going?
 
-I'm close to `git push` and honestly, I'm not even sure.
+I'm about to `git push` and honestly, I'm not even sure.
 
 There's so much, so much happening so fast. From an accelerating seismic shift
 in the tech industry, to social inequality, the economy, copyright law. There's
@@ -66,8 +66,8 @@ take a moment. There's so much we can control.
 There's no rush getting any answers today, or this year. The doomsday is
 cancelled. Instead of chasing each new model
 [rollout](https://www.youtube.com/watch?v=t21DFnu00Dc), I think the keyword for
-next year is _outcomes_. And these outcomes are about how we, the humans and
-how we plan, collaborate and execute. I want to write, explore and experiemnt
+next year is _outcomes_. And these outcomes are about how we, the humans,
+plan, collaborate and execute. I want to write, explore and experiemnt
 around this.
 
 Happy holidays and best of wishes to y'all. Catch you soon!
