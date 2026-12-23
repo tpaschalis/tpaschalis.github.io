@@ -1,0 +1,28 @@
+🔊 Riverside Theatre.
+🔊 Book tickets for Misery.
+🔊 General admission: $20 per ticket.
+🔊 Your options are: 1, Friday at 19:30. 2, Saturday at 14:00.
+🎤 saturday
+🔊 Please say your number of tickets.
+🎤 2
+🔊 Review your booking.
+🔊 Misery: Saturday at 14:00.
+🔊 2 general-admission tickets.
+🔊 Total: $40, payable at the venue.
+🔊 Your tickets are not reserved until you confirm.
+🔊 Your options are: 1, Confirm booking. 2, Choose another performance or quantity.
+🎤 confirm
+🔊 Please say your name.
+🎤 Sam
+🔊 Please say your email address.
+🎤 thespianSamantha@gmail.com
+🔊 Booking confirmed.
+🔊 Thank you, Sam. Your booking reference is RT-2048.
+🔊 Misery: Saturday at 14:00.
+🔊 2 general-admission tickets.
+🔊 Please collect your tickets at the box office.
+🔊 You will pay $40 when you arrive.
+🔊 More information will be sent to your e-mail address at thespianSamantha@gmail.com
+🔊 To book more tickets, say 1.
+🎤 goodbye
+🔊 Goodbye.

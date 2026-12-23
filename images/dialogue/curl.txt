@@ -1,0 +1,49 @@
+$ printf 'ASK dlg://riverside.theater/tickets\n\n' | curl -s telnet://localhost:7777
+DTP/1 OK 294
+dlg/1
+title "Riverside Theatre"
+say "Book tickets for Misery."
+say "General admission: $20 per ticket."
+
+option "Friday at 19:30"
+    ask "/performances/friday/quote"
+    field "Number of tickets"
+
+option "Saturday at 14:00"
+    ask "/performances/saturday/quote"
+    field "Number of tickets"
+
+$ printf 'ASK dlg://riverside.theater/performances/friday/quote\nfield "Number of tickets" "2"\n\n' | curl -s telnet://localhost:7777
+DTP/1 OK 359
+dlg/1
+title "Review your booking"
+say "Misery: Friday at 19:30."
+say "2 general-admission tickets."
+say "Total: $40, payable at the venue."
+say "Your tickets are not reserved until you confirm."
+
+option "Confirm booking"
+    tell "/offers/q7/book"
+    field "Name"
+    field "Email address"
+
+option "Choose another performance or quantity"
+    ask "/tickets"
+
+$ printf 'TELL dlg://riverside.theater/offers/q7/book\nfield "Name" "Sam"\nfield "Email address" "thespianSamantha@gmail.com"\n\n' | curl -s telnet://localhost:7777
+DTP/1 SEE 0 dlg://riverside.theater/bookings/RT-2048
+
+$ printf 'ASK dlg://riverside.theater/bookings/RT-2048\n\n' | curl -s telnet://localhost:7777
+DTP/1 OK 384
+dlg/1
+title "Booking confirmed"
+say "Thank you, Sam. Your booking reference is RT-2048."
+say "Misery: Friday at 19:30."
+say "2 general-admission tickets."
+say "Please collect your tickets at the box office."
+say "You will pay $40 when you arrive."
+say "More information will be sent to your e-mail address at thespianSamantha@gmail.com"
+
+option "Book more tickets"
+    ask "/tickets"
+

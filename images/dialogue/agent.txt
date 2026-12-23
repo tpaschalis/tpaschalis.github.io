@@ -1,0 +1,56 @@
+$ agent -connect localhost:7777 -goal "Book 2 tickets for the Saturday matinee. Name: Sam, email: thespianSamantha@gmail.com" dlg://riverside.theater/tickets
+Goal: Book 2 tickets for the Saturday matinee. Name: Sam, email: thespianSamantha@gmail.com
+
+── Riverside Theatre
+   Book tickets for Misery.
+   General admission: $20 per ticket.
+   1) Friday at 19:30
+   2) Saturday at 14:00
+
+agent> 2) Saturday at 14:00  [Number of tickets: 2]
+       Saturday at 14:00 is the Saturday matinee; requesting a quote for 2 tickets is the next step toward booking.
+
+── Review your booking
+   Misery: Saturday at 14:00.
+   2 general-admission tickets.
+   Total: $40, payable at the venue.
+   Your tickets are not reserved until you confirm.
+   1) Confirm booking
+   2) Choose another performance or quantity
+
+agent> 1) Confirm booking  [Name: Sam]  [Email address: thespianSamantha@gmail.com]
+       The review shows Saturday 14:00, 2 tickets, so confirming with the given name and email completes the booking.
+   The agent wants to TELL dlg://riverside.theater/offers/q7/book
+     Name = "Sam"
+     Email address = "thespianSamantha@gmail.com"
+   Allow? [y/N] y
+
+── Booking confirmed
+   Thank you, Sam. Your booking reference is RT-2048.
+   Misery: Saturday at 14:00.
+   2 general-admission tickets.
+   Please collect your tickets at the box office.
+   You will pay $40 when you arrive.
+   More information will be sent to your e-mail address at thespianSamantha@gmail.com
+   1) Book more tickets
+
+agent> stops: The booking is confirmed (ref RT-2048) for 2 tickets to the Saturday 14:00 matinee under Sam, so the goal is done.
+
+
+$ agent -connect localhost:7777 -goal "Book 12 tickets for Friday evening for our drama club. Name: Sam, email: thespianSamantha@gmail.com" dlg://riverside.theater/tickets
+Goal: Book 12 tickets for Friday evening for our drama club. Name: Sam, email: thespianSamantha@gmail.com
+
+── Riverside Theatre
+   Book tickets for Misery.
+   General admission: $20 per ticket.
+   1) Friday at 19:30
+   2) Saturday at 14:00
+
+agent> 1) Friday at 19:30  [Number of tickets: 12]
+       Friday at 19:30 is the Friday evening performance; this asks for a quote for 12 tickets as the next step toward booking.
+
+── Invalid number of tickets [INVALID]
+   Please enter a whole number between 1 and 10.
+   1) Choose another performance or quantity
+
+agent> stops: The server limits bookings to 10 tickets, so booking 12 would mean splitting the order to get around that cap, which needs the user's approval.
