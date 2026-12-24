@@ -603,23 +603,23 @@ with the built-in system dictation tool.
 
 So where are we going with this?
 
-My main desire was to spell out some of the hypermedia concepts abstracted
-away from the technologies that we're using on a day-to-day basis, like
-HTML/HTTP/JSON. We managed to cover all four requirements for a hypermedia
-system with a new toy example. But who knows, give it two or three decades
-and you might see more Dialogue in the wild.
+My main desire was to spell out some of the hypermedia concepts decoupled
+from the technologies that we're using on a day-to-day basis.
+We covered all four requirements for a hypermedia system, but right now it's
+just a toy. Who knows, give it two or three decades and you might see more
+Dialogue in the wild (not really).
 
-It's almost 2027, and code is cheaper than ever; not free, but cheap.
 Hypermedia is a good fit for many of the things that developers deal with on a
 daily basis. Taking these concepts and being a little more mindful about
 fitting them in your existing stack can help you start reaping
 the benefits associated with hypermedia.
 
-But don't discount going a step further, defining a contained custom protocol,
-tailored exactly to your needs. It's natural to default to the technologies
-that we already use every day, but a slimmed-down communicatiom method, one
-that doesn't carry decades of features and edge cases you likely don't care or
-need might just be the way to go.
+But don't discount going a step further.
+It's almost 2027, and code is cheaper than ever; not free, but cheap. Defining
+a contained, custom-fit protocol, with exactly the functionality you _need_
+might be worth considering. HTML/HTTP are the backbone of today's internet, but
+you don't always need the decades of features and edge-cases it's built upon.
 
-Merry Christmas, and best of wishes to you and your loved ones, folks. Peace out!
+And last but not least, Merry Christmas, and best of wishes to you and your
+loved ones, folks. Peace out!
 
