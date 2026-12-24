@@ -106,8 +106,8 @@ option "order_status"
    ...
 ```
 
-This will happen in two ways. First, yhe user needs to be able to _ask_ something.
-Conceptually, this is similar to looking up a resource.
+This control allows he user to respond in two ways. First, the user needs to be
+able to _ask_ something.  Conceptually, this is similar to looking up a resource.
 
 The `field` keyword can carry extra information that the user asks about;
 similar to how one might think of URL parameters
@@ -180,8 +180,8 @@ option "Saturday at 14:00"
 
 The second part is the ticket confirmation. The user can either confirm
 their reservation or go back and choose some other option. The confirmation URL
-is returned by the server, not built by the client, coming back to the HATEOAS
-idea.
+is returned by the server, not built by the client, coming back to the idea of
+'Hypermedia As The Engine of Application State' (HATEOAS).
 
 ```
 dlg/1
@@ -235,6 +235,9 @@ port 7777 for all connections.
 
 Client requests in DTP support two verbs, `ASK` and `TELL` matching our
 protocol's actions, much like GET/POST in HTTP.
+
+`ASK` must be idempotent and not only used to look up resources; we need to use
+`TELL` for that.
 
 The request body has one line per field as `field "<name>" "<value>"` and
 a blank line ends the request. A client must send exactly the fields that the
@@ -318,7 +321,7 @@ is shared via resources (like a ticket offer), not via a session cookie.
 Dialogue _kinda_ allows for caching, just not in the same way as HTTP. There's
 no sophisticated system around the controls, and caching the results of
 requests requires more than _just_ the URL like HTTP does. Instead, the entire
-request must be cached. So it doesn't directly allow caching for _web browsers_
+response must be cached. So it doesn't directly allow caching for _web browsers_
 but other Dialogue clients can implement it.
 
 > It must have a uniform interface (section 5.1.5).
@@ -390,7 +393,7 @@ func (t *Theatre) Routes() *Router {
 ...
 ```
 
-Each Handler takes a Request and returns a Response with an optional set of input parameters.
+Each Handler takes a Request and an optional set of parameters and returns a Response.
 ```go
 type Request struct {
 	Verb   string // "ASK" or "TELL"
