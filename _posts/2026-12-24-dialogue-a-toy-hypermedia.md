@@ -7,12 +7,13 @@ tags:   [code, api]
 description: "Dial 1 for English"
 ---
 
-As a backend engineer by trade, frontend was a thing I handwaved away and
-thought I'd never get around to doing, especially after nearly a decade with Go.
+Frontend development was the thing I'd never get around to doing, especially
+after nearly a decade with Go, I had no appetite for complex build systems and
+chasing around shiny frameworks.
 
 When I learned about HTMX, it was a breath of fresh air (plus dank memes).
-After using it in a couple of vibe-coded side projects, I finally decided to
-read the [Hypermedia Systems](https://hypermedia.systems/) book to get a deeper
+After using it in a couple of vibe-coded side projects, I decided to read the
+[Hypermedia Systems](https://hypermedia.systems/) book to get a deeper
 understanding of the philosophy behind it. Carson Gross is a great teacher, and
 I think [grug](https://grugbrain.dev/) should be mandatory for all CS graduates.
 
@@ -24,8 +25,8 @@ from the ground up.
 
 ## What is Media?
 
-So _media_ is a sum of _channels_ to exchange information. For us human
-meatbags, this means interacting with our senses.
+Media is a sum of _channels_ to exchange information. For us human meatbags,
+this means interacting with our senses.
 
 | Sense    | Media                                    |
 | -------- | -------------------------------------    |
@@ -155,9 +156,9 @@ zero or more `field`s.
   elsewhere in the document.
 * Escaping is only supported as `\"` and `\\` .
 
-So here's an example of a conversation, described as Dialogue documents.
+So here's a flow of a conversation, described as Dialogue documents.
 
-The first example is the landing page. The user has the option to ask for a
+The first turn is the landing page. The user has the option to ask for a
 quote on a number of tickets for a specific performance.
 ```
 dlg/1
@@ -174,7 +175,7 @@ option "Saturday at 14:00"
     field "Number of tickets"
 ```
 
-The second example is the ticket confirmation. The user can either confirm
+The second part is the ticket confirmation. The user can either confirm
 their reservation or go back and choose some other option. The confirmation URL
 is returned by the server, not built by the client, coming back to the HATEOAS
 idea.
@@ -196,7 +197,7 @@ option "Choose another performance or quantity"
     ask "/tickets"
 ```
 
-The final example is a system confirmation of the user's selection.
+The final turn is a system confirmation of the user's selection.
 
 ```
 dlg/1
@@ -286,11 +287,13 @@ Here's how the request-response pairs might look:
 ← DTP/1 OK 384        (confirmation)
 ```
 
-Again, we'll come back to this when discussing the RESTfulness of the system, but two things to point out here:
+Again, we'll come back to this when discussing the RESTfulness of the system,
+but two things to point out here:
 First, the ASK request does not create any bookings, only TELL does.
-The server returns a resource, a (temporary) computed offer that the user can choose to either confirm or ignore.
-Second, after confirming the booking, the client follows the SEE with a plain ASK
-and no fields; this helps with the [Post/Redirect/Get problem](https://en.wikipedia.org/wiki/Post/Redirect/Get)
+The server returns a resource, a (temporary) computed offer that the user can
+choose to either confirm or ignore.
+Second, after confirming the booking, the client follows the SEE with a plain
+ASK and no fields; this helps with the [Post/Redirect/Get problem](https://en.wikipedia.org/wiki/Post/Redirect/Get)
 and provides a helpful bookmark to the final result.
 
 ## Is this RESTful?
@@ -308,10 +311,10 @@ simplicity depends on this statelessness.
 
 > It must allow for caching (section 5.1.4).
 
-Dialogue _kinda_ allows for caching, just not directly how HTTP does. There's
+Dialogue _kinda_ allows for caching, just not in the same way as HTTP. There's
 no sophisticated system around the controls, and caching the results of
 requests requires more than _just_ the URL like HTTP does, instead the entire
-request must be cached. So it doesn't directly allow caching for _web browsers_,
+request must be cached. So it doesn't directly allow caching for _web browsers_
 but other Dialogue clients can implement it.
 
 > It must have a uniform interface (section 5.1.5).
@@ -369,8 +372,7 @@ func main() {
 }
 ```
 
-In `Routes()` we define the available routes/conversations, alongside their
-fields and Handler.
+We define the available routes/conversations, alongside their fields and Handler.
 ```go
 func (rt *Router) Handle(verb, pattern string, fields []string, h Handler) {
 ...
@@ -381,15 +383,10 @@ func (t *Theatre) Routes() *Router {
 	rt.Handle("ASK", "/", nil, t.landing)
 	rt.Handle("ASK", "/tickets", nil, t.landing)
 	rt.Handle("ASK", "/performances/{day}/quote", []string{"Number of tickets"}, t.quote)
-	rt.Handle("ASK", "/offers/{id}", nil, t.showOffer)
-	rt.Handle("TELL", "/offers/{id}/book", []string{"Name", "Email address"}, t.book)
-	rt.Handle("ASK", "/bookings/{ref}", nil, t.showBooking)
-	return rt
-}
+...
 ```
 
 Each Handler takes a Request and returns a Response with an optional set of input parameters.
-Here's a handler example.
 ```go
 type Request struct {
 	Verb   string // "ASK" or "TELL"
@@ -460,34 +457,11 @@ or form. [Here](https://github.com/tpaschalis/tpaschalis.github.io/tree/master/_
 It reuses the same definitions of document, request and response.
 The core loop is the client executing a request, reading the response, and
 parsing the output as a Dialogue document.
-```go
-// Do sends one request on a fresh connection and reads one response.
-func Do(dial Dialer, verb string, u *url.URL, fields []Field) (*Response, error) {
-	conn, err := dial(u.Host)
-	if err != nil {
-		return nil, err
-	}
-	defer conn.Close()
-	conn.SetDeadline(time.Now().Add(30 * time.Second))
-
-	var req strings.Builder
-	req.WriteString(verb + " " + u.String() + "\n")
-	for _, f := range fields {
-		req.WriteString("field " + Quote(f.Name) + " " + Quote(f.Value) + "\n")
-	}
-	req.WriteString("\n")
-	if _, err := io.WriteString(conn, req.String()); err != nil {
-		return nil, err
-	}
-	return ReadResponse(conn, u)
-}
-```
-
 When rendering the response, it displays the server information and allows the
 user to choose their options. Here's the full run.
 
-```
-go run ./client/ -connect localhost:7777 dlg://riverside.theater/tickets
+```bash
+$ go run ./client/ -connect localhost:7777 dlg://riverside.theater/tickets
 
 == Riverside Theatre ==
 Book tickets for Misery.
@@ -519,7 +493,8 @@ You will pay $60 when you arrive.
 More information will be sent to your e-mail address at paschalis@example.com
 ```
 
-But now we can do much more! Let's see a number of alternative clients in action.
+But now we can do much more! Let's see a number of alternative clients in
+action.
 
 #### curl + Telnet
 
@@ -615,9 +590,10 @@ We can go full circle and serve Dialogue as an HTML document as well.
 
 #### Voice chat
 
-This one is better done as a small recording.
+This one is better done as a small recording. It uses macOS' `say` together
+with the built-in system dictation tool.
 
-
+<video controls src="/images/dialogue/voice-client-demo.mov" style="width: 100%;"></video>
 
 ## Outro
 
