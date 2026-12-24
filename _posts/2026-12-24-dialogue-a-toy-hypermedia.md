@@ -1,26 +1,26 @@
 ---
 layout: post
-title:  Dialogue, a toy Hypermedia
+title:  Dialogue, a toy hypermedia
 date:   2026-12-23
 author: Paschalis Ts
 tags:   [code, api]
 description: "Dial 1 for English"
 ---
 
-Frontend development was the thing I'd never get around to doing, especially
-after nearly a decade with Go, I had no appetite for complex build systems and
+Frontend development was the thing I'd never get around to doing.
+After nearly a decade with Go, I had no appetite for complex build systems and
 chasing around shiny frameworks.
 
-When I learned about HTMX, it was a breath of fresh air (plus dank memes).
-After using it in a couple of vibe-coded side projects, I decided to read the
+When I learned about `htmx`, it was a breath of fresh air (plus the dankest of memes).
+After using it in a couple of vibe-coded side projects I decided to read the
 [Hypermedia Systems](https://hypermedia.systems/) book to get a deeper
 understanding of the philosophy behind it. Carson Gross is a great teacher, and
 I think [grug](https://grugbrain.dev/) should be mandatory for all CS graduates.
 
 But one thing I missed from the book was an example of what some _other_
-Hypermedia might look like; this post will be a journey through that.
+hypermedia might look like; this post will be a journey through that.
 
-We'll start by defining what Hypermedia is, and build a Hypermedia ecosystem
+We'll start by defining what hypermedia is, and build a hypermedia ecosystem
 from the ground up.
 
 ## What is Media?
@@ -42,9 +42,9 @@ I have no good answer, but my guess is that it has to do with _information
 density_. You can imagine texting someone more as communication than cooking
 them a meal, but they're somehow both valid.
 
-## What is a Hypermedia then?
+## What is hypermedia then?
 
-Here's how Wikipedia defines Hypermedia:
+Here's how Wikipedia defines hypermedia:
 
 > Hypermedia is a type of multimedia that features interactive elements, such
 > as hypertext, buttons, or interactive images and videos, allowing users to
@@ -59,18 +59,18 @@ for a hypermedia system:
 * A server that presents a hypermedia API responding to network requests with hypermedia responses.
 * A client that properly interprets those responses.
 
-## A new Hypermedia
+## A new hypermedia
 
-Dialogue is a new toy Hypermedia. It provides a way for describing
+Dialogue is a new toy hypermedia. It provides a way to describe
 conversations between a user and a server, like a ticket booking flow, a call
 center interaction or a small text adventure game.
 
 Each document describes a turn in a conversation, starting with the server, and
 (optionally) having the user respond or act on it. The user initiates the
-conversation using their Hypermedia client.
+conversation using their hypermedia client.
 
 We'll start with defining a spec for it. All Dialogue (.dlg) documents must
-start with defining their type and a title.
+start with declaring their type and a title.
 
 ```
 dlg/1
@@ -93,6 +93,10 @@ If a document offers no `option` keyword to the user, it is terminal i.e. the
 conversation ends there.
 The argument to the `option` keyword is just a display label.
 
+Basically, the `option` is _the hypermedia control_, what allows the
+interactivity for navigating and engaging with the content as in the original
+definition we saw.
+
 ```
 option "hours"
    ...
@@ -102,7 +106,7 @@ option "order_status"
    ...
 ```
 
-This will happen in two ways. The user needs to be able to _ask_ something.
+This will happen in two ways. First, yhe user needs to be able to _ask_ something.
 Conceptually, this is similar to looking up a resource.
 
 The `field` keyword can carry extra information that the user asks about;
@@ -120,10 +124,9 @@ option "order_status"
     field "order_id"
 ```
 
-They also need to be able to _tell_ something to the server.
+Then, they also need to be able to _tell_ something to the server.
 The `field` keyword still carries extra information for the user's action.
-Conceptually this is similar to acting on some resource, similar to how one
-might think of a form POST.
+Conceptually this is acting on some resource, like a form POST.
 
 ```
 option "order_cancel"
@@ -133,9 +136,9 @@ option "order_cancel"
 ```
 
 Easy enough? One important part is that everything a Dialogue client can do
-must be spelled out by the Dialogue document, there's no hidden or implicit
+must be spelled out by the Dialogue document; there's no hidden or implicit
 information on the client. This is about the RESTful idea that the book
-describes again and again, we'll come back to this.
+describes again and again; we'll come back to this.
 
 Let's get some more technical notes out of the way.
 
@@ -146,11 +149,11 @@ Let's get some more technical notes out of the way.
 * A line whose first non-space character is # is a comment and is ignored.
 * Maximum line length 4096 bytes; maximum document size 64 KiB. A document exceeding either is malformed.
 * After the first line, each non-comment line is a keyword, followed by a space and a quoted argument.
-* Every keyword requires exactly one quoted string as its argument
+* Every keyword requires exactly one quoted string as its argument.
 * Each `option` line must be followed by exactly one `ask` or `tell` keyword and
 zero or more `field`s.
 * The `ask`, `tell`, and `field` keywords cannot appear outside of an `option`.
-* Each `field` describes a single-line text input, that must be supplied, but
+* Each `field` describes a single-line text input that must be supplied, but
   its value can be empty. There are no types, defaults or validations attached.
   Each `field` argument must be unique within the `option`, but may appear
   elsewhere in the document.
@@ -216,7 +219,7 @@ option "Book more tickets"
 ## A new network protocol
 
 When discussing hypermedia, people's minds go naturally to HTTP. Well, it
-_does_ stand for Hypertext Transfer Protocol, the leading Hypermedia, but it
+_does_ stand for Hypertext Transfer Protocol, the leading hypermedia, but it
 doesn't have to be the only one.
 
 We'll build a new toy network protocol; let's call it DTP - Dialogue Transfer
@@ -288,7 +291,7 @@ Here's how the request-response pairs might look:
 ```
 
 Again, we'll come back to this when discussing the RESTfulness of the system,
-but two things to point out here:
+but two things to point out here.
 First, the ASK request does not create any bookings, only TELL does.
 The server returns a resource, a (temporary) computed offer that the user can
 choose to either confirm or ignore.
@@ -307,13 +310,14 @@ This is clear-cut.
 > It must be stateless; (section 5.1.3) that is, every request contains all information necessary to respond to that request.
 
 We've explored this a little throughout this post, but yes, Dialogue's
-simplicity depends on this statelessness.
+simplicity depends on this statelessness. In our original example, information
+is shared via resources (like a ticket offer), not via a session cookie.
 
 > It must allow for caching (section 5.1.4).
 
 Dialogue _kinda_ allows for caching, just not in the same way as HTTP. There's
 no sophisticated system around the controls, and caching the results of
-requests requires more than _just_ the URL like HTTP does, instead the entire
+requests requires more than _just_ the URL like HTTP does. Instead, the entire
 request must be cached. So it doesn't directly allow caching for _web browsers_
 but other Dialogue clients can implement it.
 
@@ -356,11 +360,11 @@ This is not supported by Dialogue's simplistic protocol.
 
 But enough of the theory, let's get into action.
 
-## Our Hypermedia server
+## Our hypermedia server
 
 A simple server implementation in Go is available [here](https://github.com/tpaschalis/tpaschalis.github.io/tree/master/_dialogue/server). Let's look at the high-level overview.
 
-In main, we listen to incoming connections on :7777 and pass things along a goroutine.
+In `main`, we listen to incoming connections on `:7777` and pass things along a goroutine.
 ```go
 func main() {
 	addr := flag.String("addr", ":7777", "address to listen on")
@@ -447,9 +451,9 @@ func (d Doc) String() string {
 }
 ```
 
-## A Hypermedia client
+## A hypermedia client
 
-Dialogue clients enable humans and machines to consume our toy Hypermedia.
+Dialogue clients enable humans and machines to consume our toy hypermedia.
 
 Now that the spec, protocol and server are available, clients can take any shape
 or form. [Here](https://github.com/tpaschalis/tpaschalis.github.io/tree/master/_dialogue/client) is a small Go implementation of a client; again nothing sophisticated, really.
@@ -498,7 +502,7 @@ action.
 
 #### curl + Telnet
 
-As the simplest thing, we can just pipe stdin onto a TCP connection.
+As the simplest thing, we can just pipe stdin into a TCP connection.
 
 ```bash
 printf 'ASK dlg://riverside.theater/tickets\n\n' | curl -s telnet://localhost:7777
@@ -599,15 +603,23 @@ with the built-in system dictation tool.
 
 So where are we going with this?
 
-My main desire was to spell out some of the Hypermedia concepts abstracted
+My main desire was to spell out some of the hypermedia concepts abstracted
 away from the technologies that we're using on a day-to-day basis, like
-HTML/HTTP/JSON.
+HTML/HTTP/JSON. We managed to cover all four requirements for a hypermedia
+system with a new toy example. But who knows, give it two or three decades
+and you might see more Dialogue in the wild.
 
 It's almost 2027, and code is cheaper than ever; not free, but cheap.
 Hypermedia is a good fit for many of the things that developers deal with on a
-daily basis. Taking these concepts and being a little more mindful about fitting
-them in your existing stack can help you start reaping the benefits associated
-with hypermedia.
+daily basis. Taking these concepts and being a little more mindful about
+fitting them in your existing stack can help you start reaping
+the benefits associated with hypermedia.
+
 But don't discount going a step further, defining a contained custom protocol,
-tailored exactly to your needs.
+tailored exactly to your needs. It's natural to default to the technologies
+that we already use every day, but a slimmed-down communicatiom method, one
+that doesn't carry decades of features and edge cases you likely don't care or
+need might just be the way to go.
+
+Merry Christmas, and best of wishes to you and your loved ones, folks. Peace out!
 
